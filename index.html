@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #5a7a3a;
+    --green-light: #7a9f52;
+    --green-bg: #eef3e8;
+    --pink: #c0637a;
+    --pink-light: #d4879a;
+    --pink-bg: #faedf0;
+    --orange: #c07040;
+    --orange-light: #d4936a;
+    --orange-bg: #fdf0e8;
+    --blue: #3a6080;
+    --blue-light: #5a85a8;
+    --blue-bg: #e8f0f8;
+    --red: #8b3040;
+    --red-bg: #f8e8ec;
+    --dark: #1a1a1a;
+    --mid: #555;
+    --light: #f9f7f4;
+    --white: #fff;
+    --border: #e0d8d0;
+    --radius: 12px;
+  }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'DM Sans', sans-serif;
+background: #f8f7f5;
+color: var(--dark);
+min-height: 100vh;
+}
+
+/* HEADER */
+.site-header {
+background: #fff;
+padding: 20px 40px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+border-bottom: 1px solid var(--border);
+}
+.site-header h1 {
+font-family: 'Playfair Display', serif;
+font-size: 1.5rem;
+color: var(--dark);
+letter-spacing: 0.02em;
+}
+.site-header h1 span { color: var(--orange); }
+.progress-bar-wrap {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.progress-label { color: #999; font-size: 0.78rem; font-weight: 500; }
+.progress-track {
+width: 160px;
+height: 6px;
+background: #eee;
+border-radius: 99px;
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--orange), var(--orange-light));
+border-radius: 99px;
+transition: width 0.5s ease;
+width: 0%;
+}
+
+/* NAV */
+.nav-wrap {
+background: #fff;
+border-bottom: 1px solid var(--border);
+overflow-x: auto;
+padding: 0 40px;
+display: flex;
+gap: 0;
+}
+.nav-btn {
+padding: 16px 20px;
+border: none;
+background: none;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.82rem;
+font-weight: 500;
+color: #888;
+cursor: pointer;
+border-bottom: 3px solid transparent;
+white-space: nowrap;
+transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--dark); }
+.nav-btn.active {
+color: var(--dark);
+border-bottom-color: #c8a96e;
+font-weight: 600;
+}
+.nav-dot {
+display: inline-block;
+width: 8px; height: 8px;
+border-radius: 50%;
+background: #ddd;
+margin-right: 6px;
+vertical-align: middle;
+transition: background 0.3s;
+}
+.nav-btn.done .nav-dot { background: #5a7a3a; }
+
+/* SECTIONS */
+.section { display: none; max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+.section.active { display: block; }
+
+.section-header {
+margin-bottom: 32px;
+padding-bottom: 20px;
+border-bottom: 2px solid var(--border);
+}
+.section-tag {
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #c8a96e;
+margin-bottom: 8px;
+}
+.section-header h2 {
+font-family: 'Playfair Display', serif;
+font-size: 2rem;
+line-height: 1.2;
+color: var(--dark);
+}
+.section-header p {
+margin-top: 10px;
+font-size: 0.9rem;
+color: var(--mid);
+line-height: 1.7;
+}
+
+/* SKILL CATEGORY */
+.skill-category {
+border-radius: var(--radius);
+overflow: hidden;
+margin-bottom: 24px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.skill-cat-header {
+padding: 14px 20px;
+font-weight: 600;
+font-size: 0.88rem;
+color: #fff;
+letter-spacing: 0.03em;
+}
+.skill-cat-header.green { background: var(--green); }
+.skill-cat-header.pink { background: var(--pink); }
+.skill-cat-header.orange { background: var(--orange); }
+
+.skill-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+gap: 2px;
+background: var(--border);
+}
+.skill-item {
+background: #fff;
+padding: 10px 14px;
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+transition: background 0.15s;
+font-size: 0.84rem;
+color: var(--dark);
+user-select: none;
+}
+.skill-item:hover { background: #fafaf8; }
+.skill-item input[type="checkbox"] { display: none; }
+.skill-check {
+width: 18px; height: 18px;
+border: 2px solid #ccc;
+border-radius: 4px;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.15s;
+font-size: 11px;
+color: #fff;
+}
+.skill-item.checked .skill-check.green-check { background: var(--green); border-color: var(--green); }
+.skill-item.checked .skill-check.pink-check { background: var(--pink); border-color: var(--pink); }
+.skill-item.checked .skill-check.orange-check { background: var(--orange); border-color: var(--orange); }
+.skill-item.checked .skill-label { font-weight: 600; }
+.skill-item.checked.green-item { background: var(--green-bg); }
+.skill-item.checked.pink-item { background: var(--pink-bg); }
+.skill-item.checked.orange-item { background: var(--orange-bg); }
+
+/* ANALYSIS TABLE */
+.analysis-table {
+width: 100%;
+border-collapse: collapse;
+border-radius: var(--radius);
+overflow: hidden;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+margin-bottom: 28px;
+}
+.analysis-table thead td {
+background: var(--blue);
+color: #fff;
+font-weight: 600;
+font-size: 0.82rem;
+text-align: center;
+padding: 12px;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+.analysis-table tbody tr:nth-child(odd) td { background: var(--blue-bg); }
+.analysis-table tbody tr:nth-child(even) td { background: #fff; }
+.analysis-table td {
+padding: 6px 10px;
+border: 1px solid #dce8f0;
+vertical-align: middle;
+font-size: 0.82rem;
+color: #555;
+text-align: center;
+width: 33%;
+}
+.analysis-table td.num { width: 28px; color: var(--blue); font-weight: 700; }
+.analysis-table input[type="text"] {
+border: none;
+background: transparent;
+width: 100%;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.84rem;
+color: var(--dark);
+outline: none;
+padding: 4px;
+}
+.analysis-table input[type="text"]:focus { background: rgba(58,96,128,0.06); border-radius: 4px; }
+
+/* REFLECTION */
+.reflection-block {
+border-radius: var(--radius);
+overflow: hidden;
+margin-bottom: 20px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.reflection-q {
+padding: 14px 18px;
+font-weight: 600;
+font-size: 0.88rem;
+color: #fff;
+line-height: 1.4;
+}
+.reflection-q.green { background: var(--green); }
+.reflection-q.red { background: var(--red); }
+.reflection-q.blue { background: var(--blue); }
+.reflection-block textarea {
+width: 100%;
+border: none;
+background: #fff;
+padding: 16px 18px;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.88rem;
+color: var(--dark);
+resize: vertical;
+min-height: 110px;
+outline: none;
+line-height: 1.8;
+}
+.reflection-block textarea:focus { background: #fafaf8; }
+
+/* RIASEC */
+.riasec-table {
+width: 100%;
+border-collapse: collapse;
+border-radius: var(--radius);
+overflow: hidden;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+margin-bottom: 16px;
+}
+.riasec-table thead tr td {
+background: var(--blue);
+color: #fff;
+font-weight: 600;
+text-align: center;
+padding: 10px;
+font-size: 0.82rem;
+}
+.riasec-table thead tr td:first-child { text-align: left; }
+.riasec-table tbody tr:nth-child(odd) { background: #fdf9f5; }
+.riasec-table tbody tr:nth-child(even) { background: #fff; }
+.riasec-table td {
+padding: 9px 12px;
+border-bottom: 1px solid #ece8e2;
+font-size: 0.84rem;
+vertical-align: middle;
+}
+.riasec-table td.stmt { color: var(--dark); line-height: 1.5; }
+.riasec-table td.cb {
+text-align: center;
+width: 52px;
+cursor: pointer;
+}
+.riasec-circle {
+width: 22px; height: 22px;
+border: 2px solid #ccc;
+border-radius: 50%;
+display: inline-block;
+transition: all 0.2s;
+cursor: pointer;
+vertical-align: middle;
+}
+.riasec-circle:hover { border-color: #999; }
+.riasec-circle.filled { background: var(--orange); border-color: var(--orange-light); }
+.riasec-total-row td {
+background: var(--blue) !important;
+color: #fff !important;
+font-weight: 700;
+text-align: center;
+font-size: 0.84rem;
+}
+.riasec-total-row td:first-child { text-align: left; }
+
+.riasec-col-labels td {
+text-align: center;
+font-weight: 700;
+font-size: 0.8rem;
+color: var(--blue);
+padding: 6px;
+background: var(--blue-bg) !important;
+}
+.riasec-col-labels td:first-child { text-align: left; color: transparent; }
+
+/* TOTALS */
+.totals-grid {
+display: grid;
+grid-template-columns: repeat(3,1fr);
+gap: 12px;
+margin: 20px 0;
+}
+.total-card {
+background: #fff;
+border-radius: var(--radius);
+padding: 16px 18px;
+border: 2px solid var(--border);
+text-align: center;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.total-card .letter {
+font-family: 'Playfair Display', serif;
+font-size: 2.2rem;
+font-weight: 900;
+color: var(--orange);
+line-height: 1;
+}
+.total-card .name { font-size: 0.75rem; color: var(--mid); margin: 4px 0 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.total-card .score { font-size: 1.6rem; font-weight: 700; color: var(--dark); }
+
+.interest-code-box {
+background: linear-gradient(135deg, var(--orange-bg), #fff);
+border: 2px solid var(--orange-light);
+border-radius: var(--radius);
+padding: 20px 24px;
+margin: 20px 0;
+display: flex;
+align-items: center;
+gap: 20px;
+}
+.interest-code-box .code-label { font-size: 0.82rem; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 0.1em; }
+.interest-code-box .code-value {
+font-family: 'Playfair Display', serif;
+font-size: 2.8rem;
+font-weight: 900;
+color: var(--dark);
+letter-spacing: 0.12em;
+min-width: 80px;
+}
+
+/* PERSONALITY */
+.mbti-pair {
+border-radius: var(--radius);
+overflow: hidden;
+margin-bottom: 20px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+.mbti-header {
+padding: 10px 18px;
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: #fff;
+text-align: center;
+}
+.mbti-header.blue { background: var(--blue); }
+.mbti-header.orange { background: var(--orange); }
+.mbti-header.green { background: var(--green); }
+.mbti-header.red { background: var(--red); }
+
+.mbti-cols {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+background: #fff;
+}
+.mbti-col { padding: 18px; }
+.mbti-col h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 10px; }
+.mbti-col ul { list-style: none; padding: 0; }
+.mbti-col ul li {
+font-size: 0.8rem;
+color: var(--mid);
+padding: 3px 0 3px 14px;
+position: relative;
+line-height: 1.5;
+}
+.mbti-col ul li::before { content: '•'; position: absolute; left: 0; color: #ccc; }
+.mbti-divider {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 12px 10px;
+gap: 10px;
+background: #f9f9f9;
+border-left: 1px solid var(--border);
+border-right: 1px solid var(--border);
+}
+.mbti-choice-btn {
+padding: 7px 14px;
+border-radius: 99px;
+border: 2px solid var(--border);
+background: #fff;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s;
+color: var(--mid);
+min-width: 44px;
+text-align: center;
+}
+.mbti-choice-btn:hover { border-color: #aaa; color: var(--dark); }
+.mbti-choice-btn.selected-e, .mbti-choice-btn.selected-s, .mbti-choice-btn.selected-t, .mbti-choice-btn.selected-j {
+background: var(--blue); border-color: var(--blue); color: #fff;
+}
+.mbti-choice-btn.selected-i, .mbti-choice-btn.selected-n, .mbti-choice-btn.selected-f, .mbti-choice-btn.selected-p {
+background: var(--green); border-color: var(--green); color: #fff;
+}
+
+.mbti-result {
+background: #f2ede8;
+color: var(--dark);
+border-radius: var(--radius);
+padding: 22px 28px;
+display: flex;
+align-items: center;
+gap: 24px;
+margin-top: 24px;
+border: 1px solid var(--border);
+}
+.mbti-result .type-code {
+font-family: 'Playfair Display', serif;
+font-size: 3rem;
+font-weight: 900;
+color: var(--orange);
+letter-spacing: 0.1em;
+min-width: 140px;
+}
+.mbti-result .type-label { font-size: 0.8rem; color: #999; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+.mbti-result .type-note { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+
+/* WORK VALUES */
+.values-table {
+width: 100%;
+border-collapse: collapse;
+border-radius: var(--radius);
+overflow: hidden;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+margin-bottom: 24px;
+}
+.values-table thead td {
+background: var(--pink);
+color: #fff;
+font-weight: 700;
+padding: 12px 16px;
+font-size: 0.82rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+.values-table thead td:last-child { text-align: center; }
+.values-table tbody tr:nth-child(odd) { background: var(--pink-bg); }
+.values-table tbody tr:nth-child(even) { background: #fff; }
+.values-table td {
+padding: 10px 14px;
+border-bottom: 1px solid #ecdde2;
+font-size: 0.84rem;
+vertical-align: middle;
+}
+.values-table .num { width: 32px; color: var(--pink); font-weight: 700; text-align: center; }
+.values-table .factor-name { font-weight: 600; }
+.values-table .factor-desc { color: var(--mid); }
+.values-table .rate-cell { text-align: center; width: 80px; }
+
+.rate-select {
+appearance: none;
+background: #fff;
+border: 2px solid var(--border);
+border-radius: 8px;
+padding: 5px 10px;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.88rem;
+font-weight: 600;
+color: var(--dark);
+cursor: pointer;
+text-align: center;
+width: 60px;
+transition: border-color 0.2s;
+}
+.rate-select:focus { outline: none; border-color: var(--pink); }
+.rate-select.r1 { background: #fde8ec; border-color: var(--pink); color: var(--red); }
+.rate-select.r2 { background: #fdf3e8; border-color: var(--orange-light); color: var(--orange); }
+.rate-select.r3 { background: #f8f8f8; border-color: #bbb; }
+.rate-select.r4 { background: #f8f8f8; border-color: #ddd; color: #aaa; }
+
+.top5-block {
+background: #fff;
+border-radius: var(--radius);
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+overflow: hidden;
+margin-bottom: 20px;
+}
+.top5-header {
+background: var(--green);
+color: #fff;
+padding: 12px 18px;
+font-weight: 600;
+font-size: 0.9rem;
+}
+.top5-body { padding: 16px 18px; }
+.top5-auto {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 12px;
+min-height: 36px;
+}
+.top5-tag {
+background: var(--green-bg);
+border: 1px solid var(--green-light);
+color: var(--green);
+padding: 4px 12px;
+border-radius: 99px;
+font-size: 0.8rem;
+font-weight: 600;
+}
+
+/* BUTTONS */
+.btn-row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }
+.btn {
+padding: 12px 28px;
+border-radius: 99px;
+border: none;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.9rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.2s;
+}
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.btn-secondary { background: #fff; color: var(--dark); border: 2px solid var(--border); }
+.btn-secondary:hover { border-color: #aaa; }
+
+/* INFOBOX */
+.infobox {
+background: #fff;
+border-left: 4px solid var(--blue);
+border-radius: 0 var(--radius) var(--radius) 0;
+padding: 14px 18px;
+font-size: 0.84rem;
+color: var(--mid);
+line-height: 1.7;
+margin-bottom: 24px;
+}
+.infobox strong { color: var(--dark); }
+
+/* SUMMARY PAGE */
+.summary-card {
+background: #fff;
+border-radius: var(--radius);
+box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+overflow: hidden;
+margin-bottom: 20px;
+}
+.summary-card-header {
+padding: 14px 20px;
+font-weight: 700;
+color: #fff;
+font-size: 0.88rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.summary-card-body { padding: 18px 20px; font-size: 0.88rem; line-height: 1.8; color: var(--mid); }
+.summary-chip {
+display: inline-block;
+background: var(--blue-bg);
+color: var(--blue);
+border-radius: 99px;
+padding: 3px 12px;
+font-size: 0.8rem;
+font-weight: 600;
+margin: 3px;
+}
+
+@media (max-width: 600px) {
+.site-header { padding: 16px 20px; flex-direction: column; gap: 12px; align-items: flex-start; }
+.section { padding: 24px 16px 60px; }
+.mbti-cols { grid-template-columns: 1fr; }
+.mbti-divider { flex-direction: row; padding: 10px 14px; border-left: none; border-right: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.totals-grid { grid-template-columns: repeat(2,1fr); }
+.nav-wrap { padding: 0 12px; }
+}
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Self <span>Knowledge</span></h1>
+  <div class="progress-bar-wrap">
+    <span class="progress-label" id="progressLabel">0% complete</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<div style="background:#fffbf2;border-bottom:2px solid #f0d9a8;padding:10px 40px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:#7a5c20;flex-wrap:wrap;">
+  <span style="font-size:1.1rem;">💡</span>
+  <span><strong>Your answers stay private</strong> — nothing is sent anywhere. When you're done, go to <strong>My Summary</strong> and click <strong>Print / Save as PDF</strong> to keep a copy. Closing this tab will clear all your answers.</span>
+</div>
+<nav class="nav-wrap">
+  <button class="nav-btn active" onclick="showSection('s1',this)"><span class="nav-dot" id="dot-s1"></span>Skills Inventory</button>
+  <button class="nav-btn" onclick="showSection('s2',this)"><span class="nav-dot" id="dot-s2"></span>Skills Analysis</button>
+  <button class="nav-btn" onclick="showSection('s3',this)"><span class="nav-dot" id="dot-s3"></span>Career Interests</button>
+  <button class="nav-btn" onclick="showSection('s4',this)"><span class="nav-dot" id="dot-s4"></span>Personality Profile</button>
+  <button class="nav-btn" onclick="showSection('s5',this)"><span class="nav-dot" id="dot-s5"></span>Work Values</button>
+  <button class="nav-btn" onclick="showSection('s6',this)"><span class="nav-dot" id="dot-s6"></span>My Summary</button>
+</nav>
+
+<!-- ===== SECTION 1: SKILLS INVENTORY ===== -->
+
+<div class="section active" id="s1">
+  <div class="section-header">
+    <div class="section-tag">Self-Assessment · Pages 4–5</div>
+    <h2>Skills Inventory</h2>
+    <p>Tick all the skills that apply to you. There are no right or wrong answers — be honest about what you can do.</p>
+  </div>
+
+  <!-- PEOPLE -->
+
+  <div class="skill-category">
+    <div class="skill-cat-header green">1. Functional or transferable skills related to working with <strong>PEOPLE</strong></div>
+    <div class="skill-grid" id="grid-people"></div>
+  </div>
+
+  <!-- OBJECTS -->
+
+  <div class="skill-category">
+    <div class="skill-cat-header pink">2. Functional or transferable skills related to working with <strong>OBJECTS OR THINGS</strong></div>
+    <div class="skill-grid" id="grid-objects"></div>
+  </div>
+
+  <!-- DATA -->
+
+  <div class="skill-category">
+    <div class="skill-cat-header orange">3. Functional or transferable skills related to <strong>DATA / IDEAS / INFORMATION</strong></div>
+    <div class="skill-grid" id="grid-data"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="showSection('s2', document.querySelectorAll('.nav-btn')[1])">Next: Skills Analysis →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: SKILLS ANALYSIS ===== -->
+
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-tag">Functional / Transferable Skills Analysis · Page 5</div>
+    <h2>My Most Outstanding Skills</h2>
+    <p>From the skills you selected, identify your top 5 in each category.</p>
+  </div>
+
+  <div class="infobox"><strong>Tip:</strong> Go back to the Skills Inventory and look at what you checked. Choose your most outstanding skills — ones you enjoy AND do well.</div>
+
+  <table class="analysis-table">
+    <thead>
+      <tr>
+        <td style="width:28px"></td>
+        <td>PEOPLE</td>
+        <td>OBJECTS / THINGS</td>
+        <td>DATA / IDEAS / INFORMATION</td>
+      </tr>
+    </thead>
+    <tbody id="analysis-body"></tbody>
+  </table>
+
+  <div class="reflection-block">
+    <div class="reflection-q green">When you think of your career dreams, do they align with your listed skills above?</div>
+    <textarea id="q-align" placeholder="Write your thoughts here…" oninput="markDone('s2')"></textarea>
+  </div>
+
+  <div class="reflection-block">
+    <div class="reflection-q red">Are there any skills gaps which you think you need to fill to align with your career dreams?</div>
+    <textarea id="q-gaps" placeholder="Write your thoughts here…" oninput="markDone('s2')"></textarea>
+  </div>
+
+  <div class="reflection-block">
+    <div class="reflection-q blue">What other particular careers do you think match the skills that you listed above?</div>
+    <textarea id="q-careers" placeholder="Write your thoughts here…" oninput="markDone('s2')"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="showSection('s1', document.querySelectorAll('.nav-btn')[0])">← Back</button>
+    <button class="btn btn-primary" onclick="showSection('s3', document.querySelectorAll('.nav-btn')[2])">Next: Career Interests →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: RIASEC ===== -->
+
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-tag">Section C · Pages 6–7</div>
+    <h2>My Career Interests</h2>
+    <p>The RIASEC Quick Test. <strong>Instructions:</strong> Read each statement. If you agree, click the circle in the correct column. Add up filled circles at the end of each column.</p>
+  </div>
+
+  <div class="infobox">There are no wrong answers! The goal is to find out where your interests naturally cluster.</div>
+
+  <p style="font-weight:700;font-size:0.9rem;margin-bottom:10px;">COLUMN 1 (Statements 1–21)</p>
+  <table class="riasec-table" id="riasec-table-1"></table>
+
+  <p style="font-weight:700;font-size:0.9rem;margin:24px 0 10px;">COLUMN 2 (Statements 22–42)</p>
+  <table class="riasec-table" id="riasec-table-2"></table>
+
+  <div style="background:#fff;border-radius:var(--radius);padding:20px 24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin:24px 0;">
+    <p style="font-weight:700;font-size:0.9rem;margin-bottom:14px;">STEP 5 – Grand Totals (Column 1 + Column 2)</p>
+    <div class="totals-grid" id="riasec-totals"></div>
+  </div>
+
+  <div class="interest-code-box">
+    <div>
+      <div class="code-label">My Interest Code</div>
+      <div class="code-value" id="interestCode">—</div>
+    </div>
+    <div style="font-size:0.84rem;color:var(--mid);line-height:1.8;">Take the <strong>three letters with the highest scores</strong> and record them here. This is your RIASEC code.</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="showSection('s2', document.querySelectorAll('.nav-btn')[1])">← Back</button>
+    <button class="btn btn-primary" onclick="showSection('s4', document.querySelectorAll('.nav-btn')[3])">Next: Personality Profile →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: PERSONALITY ===== -->
+
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-tag">Section E · Page 10</div>
+    <h2>My Personality Profile</h2>
+    <p>Read both sides of each pair. Click the letter that more accurately describes you.</p>
+  </div>
+
+  <div class="mbti-pair">
+    <div class="mbti-header blue">Orientation to the World</div>
+    <div class="mbti-cols">
+      <div class="mbti-col">
+        <h3>Extroversion (E)</h3>
+        <ul>
+          <li>Focus on the outer world of people and things</li>
+          <li>Receive energy from interacting with people</li>
+          <li>Energised by taking action, being active</li>
+          <li>Prefer communicating by talking</li>
+          <li>Work out ideas by taking through them</li>
+          <li>Learn best through sharing/doing/discussing</li>
+          <li>Have broad interests</li>
+        </ul>
+      </div>
+      <div class="mbti-divider">
+        <button class="mbti-choice-btn" id="btn-E" onclick="selectMBTI('EI','E')">E</button>
+        <button class="mbti-choice-btn" id="btn-I" onclick="selectMBTI('EI','I')">I</button>
+      </div>
+      <div class="mbti-col">
+        <h3>Introversion (I)</h3>
+        <ul>
+          <li>Internal focus on ideas, memories, or emotion</li>
+          <li>Receive energy from reflecting on thoughts</li>
+          <li>Prefer communicating in writing</li>
+          <li>Learn best by having time alone to process</li>
+          <li>Prefer working in a quiet environment</li>
+          <li>Able to focus on one project at length</li>
+          <li>Known to be reflective, quiet, private, or deep</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mbti-pair">
+    <div class="mbti-header orange">Preference for Processing Information</div>
+    <div class="mbti-cols">
+      <div class="mbti-col">
+        <h3>Sensing (S)</h3>
+        <ul>
+          <li>Focus on the present, what is happening now</li>
+          <li>Prefer real, concrete, tangible information</li>
+          <li>Attentive to details, specifics and facts</li>
+          <li>Enjoy tasks with an orderly, sequential format</li>
+          <li>Like having the five senses engaged while working</li>
+          <li>Work at a steady pace and have stamina</li>
+          <li>Known to be practical, steady, and orderly</li>
+        </ul>
+      </div>
+      <div class="mbti-divider">
+        <button class="mbti-choice-btn" id="btn-S" onclick="selectMBTI('SN','S')">S</button>
+        <button class="mbti-choice-btn" id="btn-N" onclick="selectMBTI('SN','N')">N</button>
+      </div>
+      <div class="mbti-col">
+        <h3>Intuition (N)</h3>
+        <ul>
+          <li>Focus on the future: possibilities and potential</li>
+          <li>See the big picture, connections, or patterns</li>
+          <li>Remember specifics when part of a pattern</li>
+          <li>Imaginative and creative</li>
+          <li>Bored easily by routine and sequential tasks</li>
+          <li>Like solving problems and developing new skills</li>
+          <li>Have bursts of energy rather than stamina</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mbti-pair">
+    <div class="mbti-header green">Preference for Decision-Making</div>
+    <div class="mbti-cols">
+      <div class="mbti-col">
+        <h3>Thinking (T)</h3>
+        <ul>
+          <li>Examine logical consequences of decisions</li>
+          <li>Objectively weigh the pros and cons</li>
+          <li>Base decisions on impersonal analysis and logic</li>
+          <li>Energised by problem-solving and critiquing</li>
+          <li>Seek standard principles to apply uniformly</li>
+          <li>Look for cause/effect relationships in data</li>
+          <li>Consider feelings when presented as facts</li>
+        </ul>
+      </div>
+      <div class="mbti-divider">
+        <button class="mbti-choice-btn" id="btn-T" onclick="selectMBTI('TF','T')">T</button>
+        <button class="mbti-choice-btn" id="btn-F" onclick="selectMBTI('TF','F')">F</button>
+      </div>
+      <div class="mbti-col">
+        <h3>Feeling (F)</h3>
+        <ul>
+          <li>Base decisions on subjective values</li>
+          <li>Enjoy appreciating and supporting others</li>
+          <li>Actively look for qualities to praise in others</li>
+          <li>Value and create harmonious environments</li>
+          <li>Honour each person as a unique individual</li>
+          <li>Assess impacts of decisions on others</li>
+          <li>Work best in supportive, encouraging settings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mbti-pair">
+    <div class="mbti-header red">Preferred Orientation to the Outer World</div>
+    <div class="mbti-cols">
+      <div class="mbti-col">
+        <h3>Judging (J)</h3>
+        <ul>
+          <li>Prefer to make decisions with information</li>
+          <li>Make decisions as soon as possible</li>
+          <li>Enjoy having closure and like things settled</li>
+          <li>Plan and organise their world</li>
+          <li>Like roles and expectations to be clear</li>
+          <li>Enjoy getting things done and being productive</li>
+          <li>Plan ahead to avoid last minute rush</li>
+        </ul>
+      </div>
+      <div class="mbti-divider">
+        <button class="mbti-choice-btn" id="btn-J" onclick="selectMBTI('JP','J')">J</button>
+        <button class="mbti-choice-btn" id="btn-P" onclick="selectMBTI('JP','P')">P</button>
+      </div>
+      <div class="mbti-col">
+        <h3>Perceiving (P)</h3>
+        <ul>
+          <li>Prefer to take in information and understand, rather than control</li>
+          <li>Keep things open-ended as long as possible</li>
+          <li>Seek to experience and live, not control it</li>
+          <li>Open to new options and don't mind last minute changes</li>
+          <li>Enjoy starting projects but often take time to finish</li>
+          <li>Flexible and adaptable</li>
+          <li>Energised by last-minute pressures</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mbti-result" id="mbtiResult">
+    <div class="type-code" id="mbtiCode">_ _ _ _</div>
+    <div>
+      <div class="type-label">My Personality Profile</div>
+      <div class="type-note" id="mbtiNote">Select all four preferences above to reveal your personality type (e.g. ENFP or ISTJ)</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="showSection('s3', document.querySelectorAll('.nav-btn')[2])">← Back</button>
+    <button class="btn btn-primary" onclick="showSection('s5', document.querySelectorAll('.nav-btn')[4])">Next: Work Values →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: WORK VALUES ===== -->
+
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-tag">Section F · Pages 12–13</div>
+    <h2>Work Values Inventory</h2>
+    <p>Rate each factor using: <strong>1 = Very Important &nbsp; 2 = Important &nbsp; 3 = Not Very Important &nbsp; 4 = Not Important at All</strong></p>
+  </div>
+
+  <table class="values-table">
+    <thead>
+      <tr>
+        <td style="width:36px">#</td>
+        <td>FACTOR</td>
+        <td>RATE</td>
+      </tr>
+    </thead>
+    <tbody id="values-body"></tbody>
+  </table>
+
+  <div class="top5-block">
+    <div class="top5-header">⭐ Your Top 5 Work Values (rated 1 – Very Important)</div>
+    <div class="top5-body">
+      <div class="top5-auto" id="top5auto"></div>
+      <p style="font-size:0.8rem;color:#aaa;">Rate items above as "1" to see them appear here automatically.</p>
+    </div>
+  </div>
+
+  <div class="reflection-block">
+    <div class="reflection-q green">What are your top 5 work values?</div>
+    <textarea id="q-values" placeholder="List or describe your top 5 work values here…" oninput="markDone('s5')"></textarea>
+  </div>
+
+  <div class="reflection-block">
+    <div class="reflection-q orange">What particular careers match these top 5 values?</div>
+    <textarea id="q-valuesCareers" placeholder="Write your thoughts here…" oninput="markDone('s5')"></textarea>
+  </div>
+
+  <div class="reflection-block">
+    <div class="reflection-q blue">My values work story — Write a paragraph describing how you see your top 5 values being important in your work:</div>
+    <textarea id="q-valuesStory" placeholder="Write your paragraph here…" style="min-height:140px;" oninput="markDone('s5')"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="showSection('s4', document.querySelectorAll('.nav-btn')[3])">← Back</button>
+    <button class="btn btn-primary" onclick="showSection('s6', document.querySelectorAll('.nav-btn')[5])">View My Summary →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: SUMMARY ===== -->
+
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-tag">Your Profile</div>
+    <h2>My Self-Discovery Summary</h2>
+    <p>A snapshot of everything you've completed so far.</p>
+  </div>
+  <div id="summary-content"></div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="showSection('s5', document.querySelectorAll('.nav-btn')[4])">← Back</button>
+    <button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+const peopleSkills = [
+  "Arrange for Meetings","Chair Meetings","Collaborate","Consult / Advise",
+  "Co-ordinate Events","Counsel","Delegate","Develop Rapport",
+  "Facilitate Groups or Discussions","Financial Management","Fund-Raising",
+  "Handle Complaints","Interpret","Interview","Listen","Mobilise Resources",
+  "Motivate","Negotiate / Arbitrate","Nursing / Child Care","Oral Communication",
+  "Organise","Persuade / Influence","Promote","Plan – Goal Setting / Projections",
+  "Plan – Meetings or Workshops","Public Relations","Public Speaking","Recruit",
+  "Sell","Social / Hosting Skills","Supervise / Manage","Teach/Instruct",
+  "Telephone","Train","Written Communication","Other"
+];
+const objectSkills = [
+  "Appraise / Estimate","Assemble","Build / Construct","Computer Skills",
+  "Craft Skills","Creative Use of Materials / Artistic","Distribute","Handle Objects",
+  "Home Economic Skills","Horticultural Skills","Inspect","Keep Records",
+  "Machine or Manual Skills","Make Layouts","Manual Dexterity","Map","Measure",
+  "Mechanical Ability","Mechanical Drawing","Operate Equipment","Physical Co-ordination",
+  "Precision Work","Repair / Maintain","Use Instruments / Precision Work",
+  "Use of Office Machines","Work in Laboratory","Other"
+];
+const dataSkills = [
+  "Abstract Clerical Skills","Account/Keep Books","Accurate/Attention to Details",
+  "Analyse","Classify/Record Keep","Compute/Calculate","Compute/Numerical Skills",
+  "Conceptual Ability","Copy/Duplicate","Design","Develop Ideas","Diagnose",
+  "Draft","Edit","Evaluate","Financial Management/Budget","Forecast",
+  "Gather Information","Improve/Adapt","Innovate","Investigate","Observe",
+  "Organise/Synthesize Data","Plan (Utilising Information)","Program","Proofread",
+  "Purchase","Research","Read/Study","Scientific Methodology","Statistical Analysis",
+  "Store/Retrieve","Visual/Imaging","Write Composition","Other"
+];
+
+const riasecData = [
+  ["I like to work on cars",0],
+  ["I like to do puzzles",1],
+  ["I am good at working independently",2],
+  ["I like to work in teams",3],
+  ["I am an ambitious person, I set goals for myself",4],
+  ["I like to organise things (files, desks, offices)",5],
+  ["I like to build things",0],
+  ["I like to read about art and music",2],
+  ["I like to have clear instructions to follow",5],
+  ["I like to try to influence or persuade people",4],
+  ["I like to do experiments",1],
+  ["I like to train or teach people",3],
+  ["I like trying to help people solve problems",3],
+  ["I like to take care of animals",0],
+  ["I wouldn't mind working 8 hours per day in office",5],
+  ["I like selling things",4],
+  ["I enjoy creative writing",2],
+  ["I enjoy science",1],
+  ["I am quick to take on new responsibilities",4],
+  ["I am interested in healing people",3],
+  ["I enjoy trying to figure out how things work",1],
+  ["I like putting things together or assembling things",0],
+  ["I am a creative person",2],
+  ["I pay attention to details",5],
+  ["I like to do filing or typing",5],
+  ["I like to analyse things (problems / situations)",1],
+  ["I like to play instruments or sing",2],
+  ["I enjoy learning about other cultures",3],
+  ["I would like to start my own business",4],
+  ["I like to cook",0],
+  ["I like acting in plays",2],
+  ["I am a practical person",0],
+  ["I like to work with numbers or graphs",5],
+  ["I like to get into discussions about issues",3],
+  ["I am good at keeping records of my work",5],
+  ["I like to lead",4],
+  ["I like working outdoors and in nature",0],
+  ["I would like to work in an office",5],
+  ["I am good at mathematics",1],
+  ["I like helping people",3],
+  ["I like to draw",2],
+  ["I like giving speeches",4]
+];
+const riasecLabels = ['R','I','A','S','E','C'];
+const riasecNames = ['Realistic','Investigative','Artistic','Social','Enterprising','Conventional'];
+
+const workValues = [
+  ["Help Society","Contribute to the betterment of the world I live in."],
+  ["Help Others","Help others directly, either individually or in a group."],
+  ["Public Contact","Have lots of daily contact with people."],
+  ["Work with Others","Have a close working relationship with a group, working towards common goals."],
+  ["Affiliation","Be recognised and receive the prestige of being a member of a particular group or organisation."],
+  ["Friendship","Develop close personal relationships with people as a result of my work activities."],
+  ["Interpersonal Competition","Engage in activities which pit my abilities against others where there are clear win-and-lose outcomes."],
+  ["Self-Competition","Engage in activities which pit my abilities against my own prior performances."],
+  ["Make Decisions","Have the power to decide courses of action, policies, etc."],
+  ["Work Under Pressure","Work where deadlines and high quality are demanded."],
+  ["Power and Authority","Control other people's work activities."],
+  ["Influence People","Be in a position to change the attitudes and opinions of others."],
+  ["Work Alone","Do projects by myself, without significant contact with others."],
+  ["Knowledge","Seek knowledge, truth, and understanding."],
+  ["Intellectual Status","Be regarded by others as an expert or a person of intellect."],
+  ["Artistic Creativity","Engage in creative work in any of several art forms."],
+  ["Creativity (general)","Create new ideas, programs, organisational structures, etc."],
+  ["Aesthetics","Have a job that involves sensitivity to beauty."],
+  ["Leadership","Have a job in which I am directly responsible for the work done by others."],
+  ["Change and Variety","Have changing job duties or settings."],
+  ["Precision Work","Do work that allows little tolerance for error."],
+  ["Routine","Have job duties that are largely predictable and not likely to change over a long period of time."],
+  ["Security","Be assured of keeping my job and not have it threatened by changes in economy."],
+  ["Fast Pace","Work in circumstance involving a high pace of activity and work is done rapidly."],
+  ["Recognition","Be recognised for the quality of my work visibly or publicly."],
+  ["Excitement","Work that offers change and stimulation."],
+  ["Adventure","Do work that requires me to take frequent risks."],
+  ["Profit, Gain","Having a strong likelihood to accumulate money or material gain."],
+  ["Independence","Work on my own, determine my own work with little supervision."],
+  ["Moral Fulfilment","Work that contributes to a set of important moral standards."],
+  ["Community","Live in a town where I can get involved with the community."],
+  ["Physical Challenge","Have a job that makes physical demands and requires me to use my physical ability and strength."],
+  ["Time Freedom","Have work responsibilities which I can work at according to my own time schedule; no specific working hours required."],
+  ["Technology","Work in an environment that utilizes and advances with technology."],
+  ["Progressive","Be in an environment that is progressive in its attitudes, work, service, or products."],
+  ["Environmental Commitment","To work in an organization that benefits the environment."],
+  ["Staying Put","A job that would allow me to stay within a specific geographical area."],
+  ["Advancement","A job that results in regular increases in work responsibilities, depth, scope, etc."],
+  ["Learning Opportunities","A job with regular, if not daily opportunities to learn new things."],
+  ["Diversity","To work in an environment that maintains a diversified workforce, or promotes diversity through its work."]
+];
+
+// ========== STATE ==========
+const state = {
+  skills: { people: new Set(), objects: new Set(), data: new Set() },
+  analysis: { people: ['','','','',''], objects: ['','','','',''], data: ['','','','',''] },
+  reflections: {},
+  riasec: new Set(),
+  mbti: { EI: null, SN: null, TF: null, JP: null },
+  values: {}
+};
+
+// ========== RENDER SKILLS ==========
+function buildSkillGrid(containerId, skills, color) {
+  const grid = document.getElementById(containerId);
+  const cat = containerId.replace('grid-','');
+  skills.forEach((s,i) => {
+    const div = document.createElement('label');
+    div.className = `skill-item ${color}-item`;
+    div.innerHTML = `
+      <span class="skill-check ${color}-check">✓</span>
+      <span class="skill-label">${s}</span>`;
+    div.onclick = () => {
+      if (state.skills[cat].has(i)) { state.skills[cat].delete(i); div.classList.remove('checked'); }
+      else { state.skills[cat].add(i); div.classList.add('checked'); }
+      updateProgress();
+    };
+    grid.appendChild(div);
+  });
+}
+buildSkillGrid('grid-people', peopleSkills, 'green');
+buildSkillGrid('grid-objects', objectSkills, 'pink');
+buildSkillGrid('grid-data', dataSkills, 'orange');
+
+// ========== ANALYSIS TABLE ==========
+(function buildAnalysis() {
+  const body = document.getElementById('analysis-body');
+  for (let i=0;i<5;i++) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="num">${i+1}</td>
+      <td><input type="text" placeholder="Skill ${i+1}..." onchange="state.analysis.people[${i}]=this.value;markDone('s2')"></td>
+      <td><input type="text" placeholder="Skill ${i+1}..." onchange="state.analysis.objects[${i}]=this.value;markDone('s2')"></td>
+      <td><input type="text" placeholder="Skill ${i+1}..." onchange="state.analysis.data[${i}]=this.value;markDone('s2')"></td>`;
+    body.appendChild(tr);
+  }
+})();
+
+// ========== RIASEC ==========
+function buildRIASEC(tableId, startIdx, endIdx) {
+  const table = document.getElementById(tableId);
+  const thead = table.createTHead();
+  const hr = thead.insertRow();
+  const stmtTh = document.createElement('td');
+  stmtTh.textContent = 'Statement'; stmtTh.style.textAlign='left';
+  hr.appendChild(stmtTh);
+  riasecLabels.forEach(l => {
+    const td = document.createElement('td');
+    td.textContent = l; td.style.textAlign='center'; td.style.width='52px';
+    hr.appendChild(td);
+  });
+  const tbody = table.createTBody();
+  for (let i=startIdx;i<=endIdx;i++) {
+    const [stmt, col] = riasecData[i];
+    const tr = tbody.insertRow();
+    const stmtTd = document.createElement('td');
+    stmtTd.className = 'stmt';
+    stmtTd.textContent = `${i+1}. ${stmt}`;
+    tr.appendChild(stmtTd);
+    riasecLabels.forEach((_,j) => {
+      const td = document.createElement('td');
+      td.className = 'cb';
+      if (j === col) {
+        const circle = document.createElement('span');
+        circle.className = 'riasec-circle';
+        circle.dataset.idx = i;
+        circle.onclick = function() {
+          if (state.riasec.has(i)) { state.riasec.delete(i); this.classList.remove('filled'); }
+          else { state.riasec.add(i); this.classList.add('filled'); }
+          updateRIASEC();
+        };
+        td.appendChild(circle);
+      }
+      tr.appendChild(td);
+    });
+  }
+  const totalTr = tbody.insertRow();
+  totalTr.className = 'riasec-total-row';
+  const totalLabel = document.createElement('td');
+  totalLabel.textContent = 'TOTAL FOR THIS COLUMN';
+  totalTr.appendChild(totalLabel);
+  riasecLabels.forEach((l,j) => {
+    const td = document.createElement('td');
+    td.id = `total-${tableId}-${l}`;
+    td.textContent = '0';
+    totalTr.appendChild(td);
+  });
+  const labelTr = tbody.insertRow();
+  labelTr.className = 'riasec-col-labels';
+  const empty = document.createElement('td'); labelTr.appendChild(empty);
+  riasecLabels.forEach(l => {
+    const td = document.createElement('td'); td.textContent = l; labelTr.appendChild(td);
+  });
+}
+buildRIASEC('riasec-table-1', 0, 20);
+buildRIASEC('riasec-table-2', 21, 41);
+
+function updateRIASEC() {
+  const col1 = [0,0,0,0,0,0];
+  const col2 = [0,0,0,0,0,0];
+  for (let i=0;i<=20;i++) { if (state.riasec.has(i)) col1[riasecData[i][1]]++; }
+  for (let i=21;i<=41;i++) { if (state.riasec.has(i)) col2[riasecData[i][1]]++; }
+  riasecLabels.forEach((l,j) => {
+    document.getElementById(`total-riasec-table-1-${l}`).textContent = col1[j];
+    document.getElementById(`total-riasec-table-2-${l}`).textContent = col2[j];
+  });
+  const totals = col1.map((v,i) => v+col2[i]);
+  const totalsDiv = document.getElementById('riasec-totals');
+  totalsDiv.innerHTML = '';
+  riasecLabels.forEach((l,j) => {
+    const card = document.createElement('div');
+    card.className = 'total-card';
+    card.innerHTML = `<div class="letter">${l}</div><div class="name">${riasecNames[j]}</div><div class="score">${totals[j]}</div>`;
+    totalsDiv.appendChild(card);
+  });
+  const sorted = totals.map((v,i)=>({v,l:riasecLabels[i]})).sort((a,b)=>b.v-a.v);
+  const code = sorted.slice(0,3).map(x=>x.l).join('');
+  document.getElementById('interestCode').textContent = code || '—';
+  if (state.riasec.size > 0) markDone('s3');
+  updateProgress();
+}
+
+// ========== MBTI ==========
+function selectMBTI(pair, choice) {
+  state.mbti[pair] = choice;
+  const [a,b] = pair.split('');
+  const btnA = document.getElementById(`btn-${a}`);
+  const btnB = document.getElementById(`btn-${b}`);
+  btnA.className = 'mbti-choice-btn' + (choice===a ? ` selected-${a.toLowerCase()}` : '');
+  btnB.className = 'mbti-choice-btn' + (choice===b ? ` selected-${b.toLowerCase()}` : '');
+  updateMBTI();
+}
+function updateMBTI() {
+  const {EI,SN,TF,JP} = state.mbti;
+  const parts = [EI,SN,TF,JP];
+  const code = parts.map(x=>x||'_').join('');
+  document.getElementById('mbtiCode').textContent = code;
+  if (parts.every(x=>x)) { markDone('s4'); updateProgress(); }
+}
+
+// ========== WORK VALUES ==========
+(function buildValues() {
+  const body = document.getElementById('values-body');
+  workValues.forEach((v,i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="num">${i+1}</td>
+      <td><span class="factor-name">${v[0]}</span>: <span class="factor-desc">${v[1]}</span></td>
+      <td class="rate-cell">
+        <select class="rate-select" id="rate-${i}" onchange="rateValue(${i},this)">
+          <option value="">—</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </td>`;
+    body.appendChild(tr);
+  });
+})();
+
+function rateValue(idx, sel) {
+  const v = sel.value;
+  state.values[idx] = v;
+  sel.className = 'rate-select' + (v ? ` r${v}` : '');
+  updateTop5();
+  markDone('s5');
+  updateProgress();
+}
+function updateTop5() {
+  const top5 = Object.entries(state.values).filter(([k,v])=>v==='1').map(([k])=>workValues[k][0]);
+  const div = document.getElementById('top5auto');
+  div.innerHTML = top5.map(t=>`<span class="top5-tag">${t}</span>`).join('') || '<span style="color:#aaa;font-size:0.82rem">Rate items as "1" to see them here</span>';
+}
+
+// ========== NAVIGATION ==========
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 's6') buildSummary();
+}
+
+// ========== PROGRESS ==========
+const doneSections = new Set();
+function markDone(id) {
+  doneSections.add(id);
+  const dot = document.getElementById(`dot-${id}`);
+  if (dot) dot.style.background = 'var(--green)';
+  const idx = {'s1':0,'s2':1,'s3':2,'s4':3,'s5':4,'s6':5}[id];
+  const btns = document.querySelectorAll('.nav-btn');
+  if (btns[idx]) btns[idx].classList.add('done');
+  updateProgress();
+}
+function updateProgress() {
+  const skillsDone = state.skills.people.size + state.skills.objects.size + state.skills.data.size > 0;
+  if (skillsDone) markDone('s1');
+  const pct = Math.round(doneSections.size / 5 * 100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = pct+'% complete';
+}
+
+// ========== SUMMARY ==========
+function buildSummary() {
+  const el = document.getElementById('summary-content');
+  const mbti = Object.values(state.mbti).map(x=>x||'?').join('');
+  const code = document.getElementById('interestCode').textContent;
+  const top5 = Object.entries(state.values).filter(([k,v])=>v==='1').map(([k])=>workValues[k][0]);
+  const topSkillsP = [...state.skills.people].slice(0,5).map(i=>peopleSkills[i]);
+  const topSkillsO = [...state.skills.objects].slice(0,5).map(i=>objectSkills[i]);
+  const topSkillsD = [...state.skills.data].slice(0,5).map(i=>dataSkills[i]);
+
+  el.innerHTML = `
+    <div class="summary-card">
+      <div class="summary-card-header" style="background:var(--orange)">Personality Profile <span>${mbti}</span></div>
+      <div class="summary-card-body">Your personality type: <strong>${mbti}</strong></div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-header" style="background:var(--blue)">RIASEC Interest Code <span>${code}</span></div>
+      <div class="summary-card-body">Your top career interest code is <strong>${code}</strong></div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-header" style="background:var(--green)">Top Skills Checked</div>
+      <div class="summary-card-body">
+        <strong>People:</strong> ${topSkillsP.map(s=>`<span class="summary-chip">${s}</span>`).join('')||'None yet'}<br><br>
+        <strong>Objects/Things:</strong> ${topSkillsO.map(s=>`<span class="summary-chip">${s}</span>`).join('')||'None yet'}<br><br>
+        <strong>Data/Ideas:</strong> ${topSkillsD.map(s=>`<span class="summary-chip">${s}</span>`).join('')||'None yet'}
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-header" style="background:var(--pink)">Top Work Values</div>
+      <div class="summary-card-body">${top5.map(s=>`<span class="summary-chip">${s}</span>`).join('')||'Rate values as "1" to see them here'}</div>
+    </div>
+    ${document.getElementById('q-align').value ? `
+    <div class="summary-card">
+      <div class="summary-card-header" style="background:var(--mid)">Career Reflections</div>
+      <div class="summary-card-body">
+        <strong>Career alignment:</strong><br>${document.getElementById('q-align').value}<br><br>
+        ${document.getElementById('q-gaps').value ? `<strong>Skills gaps:</strong><br>${document.getElementById('q-gaps').value}<br><br>` : ''}
+        ${document.getElementById('q-careers').value ? `<strong>Matching careers:</strong><br>${document.getElementById('q-careers').value}` : ''}
+      </div>
+    </div>` : ''}
+  `;
+}
+</script>
+
+</body>
+</html>
